@@ -67,6 +67,7 @@ if '%errorlevel%' NEQ '0' (
 
 echo Applying registry modification to restore classic context menu...
 echo Registry Key: HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32
+echo Registry Key: HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32
 echo.
 
 REM Create backup of current registry state (optional safety measure)
@@ -83,8 +84,10 @@ if %errorlevel% EQU 0 (
 echo.
 
 REM Apply the registry modification
+REM The second key is needed since the November 2026 update (KB5132061)
 echo Modifying registry...
-reg add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /ve /d "" /f
+reg add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /ve /d "" /f && ^
+reg add "HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32" /ve /d "" /f
 
 if %errorlevel% EQU 0 (
     echo Registry modification successful!
@@ -114,8 +117,9 @@ echo.
 echo The classic Windows context menu has been restored.
 echo You may need to restart any open applications to see the changes.
 echo.
-echo To reverse this change, delete the following registry key:
+echo To reverse this change, delete the following registry keys:
 echo HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}
+echo HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}
 echo.
 echo Press any key to exit...
 pause >nul

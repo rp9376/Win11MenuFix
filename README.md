@@ -108,13 +108,14 @@ See the difference between the two context menu styles:
 5. **Explorer Restart**: Gracefully restarts Windows Explorer to apply changes
 6. **Confirmation**: Provides success feedback and switching instructions
 
-### Registry Key Modified
+### Registry Keys Modified
 
 ```
 HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32
+HKEY_CURRENT_USER\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32
 ```
 
-This key effectively disables the Windows 11 context menu handler, allowing the classic menu to appear.
+These keys effectively disable the Windows 11 context menu handlers, allowing the classic menu to appear. The second key is required since the November 2026 update (KB5132061), which introduced a redesigned context menu.
 
 ## 🛡️ Safety Features
 
@@ -140,7 +141,7 @@ You can easily switch back and forth between context menu styles:
 ### Manual Method (Alternative):
 1. Press `Win + R`, type `regedit`, and press Enter
 2. Navigate to: `HKEY_CURRENT_USER\Software\Classes\CLSID\`
-3. **For Modern Menu**: Delete the folder `{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}`
+3. **For Modern Menu**: Delete the folders `{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}` and `{51668040-5e31-4023-bbe3-149163bd80f1}`
 4. **For Classic Menu**: Use the classic script to recreate the modification
 5. Restart Windows Explorer or reboot your computer
 
@@ -184,6 +185,9 @@ The script exploits a Windows registry mechanism where setting an empty value fo
 ### Registry Changes
 ```
 [HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32]
+@=""
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32]
 @=""
 ```
 
