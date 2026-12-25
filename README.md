@@ -39,12 +39,12 @@ See the difference between the two context menu styles:
 
 ## 📦 Scripts Included
 
-### 🔧 `Win11-Classic-ContextMenu-Restore.bat`
+### 🔧 `Enable-Classic-ContextMenu.bat`
 - **Purpose**: Restores the classic Windows context menu
 - **Color**: Green theme
 - **Effect**: Shows all context menu options directly (like Windows 10)
 
-### 🔄 `Win11-Restore-Modern-ContextMenu.bat`
+### 🔄 `Enable-Modern-ContextMenu.bat`
 - **Purpose**: Restores the modern Windows 11 simplified context menu
 - **Color**: Red theme  
 - **Effect**: Returns to the simplified menu with "Show more options"
@@ -71,13 +71,13 @@ See the difference between the two context menu styles:
 ### Quick Start
 
 #### To Get Classic Context Menu:
-1. **Download** the `Win11-Classic-ContextMenu-Restore.bat` file
+1. **Download** the `Enable-Classic-ContextMenu.bat` file
 2. **Double-click** to run (script will request admin rights automatically)
 3. **Follow** the on-screen prompts
 4. **Enjoy** your classic context menu with all options visible!
 
 #### To Restore Modern Context Menu:
-1. **Download** the `Win11-Restore-Modern-ContextMenu.bat` file  
+1. **Download** the `Enable-Modern-ContextMenu.bat` file  
 2. **Double-click** to run (script will request admin rights automatically)
 3. **Follow** the on-screen prompts
 4. **Back to** the simplified Windows 11 context menu!
@@ -131,11 +131,11 @@ These keys effectively disable the Windows 11 context menu handlers, allowing th
 You can easily switch back and forth between context menu styles:
 
 ### From Classic to Modern:
-- Run `Win11-Restore-Modern-ContextMenu.bat`
+- Run `Enable-Modern-ContextMenu.bat`
 - This removes the registry modification and restores the simplified menu
 
 ### From Modern to Classic:  
-- Run `Win11-Classic-ContextMenu-Restore.bat`
+- Run `Enable-Classic-ContextMenu.bat`
 - This adds the registry modification to show the full classic menu
 
 ### Manual Method (Alternative):

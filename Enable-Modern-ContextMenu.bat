@@ -7,7 +7,7 @@ color 0E
 :: ================================================================================
 :: Description: Restores the modern simplified right-click context menu in Windows 11
 :: Date: July 2025
-:: Companion script to: Win11-Classic-ContextMenu-Restore.bat
+:: Companion script to: Enable-Classic-ContextMenu.bat
 :: ================================================================================
 
 echo.
@@ -134,7 +134,7 @@ echo.
 echo You may need to restart any open applications to see the changes.
 echo.
 echo To switch back to the classic menu, run:
-echo Win11-Classic-ContextMenu-Restore.bat
+echo Enable-Classic-ContextMenu.bat
 echo.
 echo Press any key to exit...
 pause >nul
